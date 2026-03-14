@@ -10,7 +10,7 @@ dorkDatabase=await response.json()
 
 }
 
-function generateDorks(domain){
+function generateDorks(domain, category){
 
 let dorks=[]
 
@@ -20,42 +20,47 @@ let adminPaths=["admin","administrator","dashboard","cpanel","backend"]
 
 let loginPages=["login","signin","auth","user/login"]
 
-for(let f of filetypes){
+if(category==="all" || category==="files"){
 
+for(let f of filetypes){
 dorks.push(`site:${domain} filetype:${f}`)
+}
 
 }
+
+if(category==="all" || category==="admin"){
 
 for(let a of adminPaths){
-
 dorks.push(`site:${domain} inurl:${a}`)
+}
 
 }
+
+if(category==="all" || category==="login"){
 
 for(let l of loginPages){
-
 dorks.push(`site:${domain} intitle:${l}`)
+}
 
 }
+
+if(category==="all"){
 
 for(let i=0;i<50;i++){
 
 dorks.push(`site:${domain} "password"`)
-
 dorks.push(`site:${domain} "confidential"`)
-
 dorks.push(`site:${domain} "private"`)
-
 dorks.push(`site:${domain} ext:sql`)
-
 dorks.push(`site:${domain} ext:env`)
 
 }
 
+}
 
-for(let category in dorkDatabase){
+for(let categoryName in dorkDatabase){
 
-let categoryDorks=dorkDatabase[category]
+let categoryDorks=dorkDatabase[categoryName]
 
 for(let d of categoryDorks.slice(0,500)){
 
@@ -71,6 +76,7 @@ return dorks
 
 
 
+
 async function startScan(){
 
 let domain=document.getElementById("targetDomain").value.trim()
@@ -82,7 +88,7 @@ return
 
 let category=document.getElementById("category").value
 
-let dorks=generateDorks(domain)
+let dorks=generateDorks(domain, category)
 
 let table=document.getElementById("results")
 
