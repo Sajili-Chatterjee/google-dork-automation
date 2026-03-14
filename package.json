@@ -1,0 +1,23 @@
+{
+  "name": "google-dork-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "convert_dorks.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sajili-Chatterjee/google-dork-automation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Sajili-Chatterjee/google-dork-automation/issues"
+  },
+  "homepage": "https://github.com/Sajili-Chatterjee/google-dork-automation#readme",
+  "dependencies": {
+    "xml2js": "^0.6.2"
+  }
+}
